@@ -99,6 +99,44 @@ app.post('/api/rooms', async (req, res) => {
   res.status(201).json(нәтиже.rows[0]);
 });
 
+app.put('/api/rooms/:id', async (req, res) => {
+  const нөмір = Number(req.params.id);
+  const дене = req.body;
+  const name = дене && дене.name;
+  const capacity = дене && дене.capacity;
+  const pricePerNight = дене && дене.pricePerNight;
+  const available = дене && дене.available !== undefined ? дене.available : true;
+
+  if (!Number.isInteger(нөмір) || нөмір < 1) {
+    return res.status(400).json({ қате: 'Бөлме нөмірі бүтін оң сан болуы керек' });
+  }
+
+  if (typeof name !== 'string' || name.trim().length === 0) {
+    return res.status(400).json({ қате: 'Бөлме атауын енгізіңіз' });
+  }
+
+  if (!Number.isInteger(capacity) || capacity < 1) {
+    return res.status(400).json({ қате: 'Сыйымдылық бүтін оң сан болуы керек' });
+  }
+
+  if (typeof pricePerNight !== 'number' || !Number.isFinite(pricePerNight) || pricePerNight < 0) {
+    return res.status(400).json({ қате: 'Бір түн бағасын дұрыс енгізіңіз' });
+  }
+
+  if (typeof available !== 'boolean') {
+    return res.status(400).json({ қате: 'Бөлменің бос екенін белгілеңіз' });
+  }
+
+  const нәтиже = await pool.query(
+    'UPDATE rooms SET name = $1, capacity = $2, price_per_night = $3, available = $4 WHERE id = $5 RETURNING id, name, capacity, price_per_night AS "pricePerNight", available',
+    [name.trim(), capacity, pricePerNight, available, нөмір],
+  );
+  if (нәтиже.rowCount === 0) {
+    return res.status(404).json({ қате: 'Бөлме табылмады' });
+  }
+  res.status(200).json(нәтиже.rows[0]);
+});
+
 app.use((req, res) => {
   res.status(404).json({ қате: 'Сұралған маршрут табылмады' });
 });
@@ -136,7 +174,9 @@ const дерекқордыДайындау = async () => {
     VALUES
       ('Бір кісілік бөлме', 1, 12000, TRUE),
       ('Екі кісілік бөлме', 2, 20000, TRUE),
-      ('Жайлы бөлме', 4, 45000, FALSE)
+      ('Жайлы бөлме', 4, 45000, FALSE),
+      ('Отбасылық бөлме', 5, 52000, TRUE),
+      ('Кең бөлме', 3, 33000, TRUE)
     ON CONFLICT (name) DO NOTHING
   `);
 };
