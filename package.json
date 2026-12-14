@@ -2,11 +2,12 @@
   "name": "buluttyqzhoba",
   "version": "1.0.0",
   "private": true,
-  "description": "Бұлттық ортада веб жобасын орналастыру бойынша бесінші практикалық жұмыс",
+  "description": "REST API және бұлттық деректер қорымен жұмыс бойынша алтыншы практикалық жұмыс",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^5.0.0"
+    "express": "^5.0.0",
+    "pg": "^8.16.3"
   }
 }
