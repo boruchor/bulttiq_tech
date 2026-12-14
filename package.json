@@ -1,0 +1,12 @@
+{
+  "name": "cloud-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Практикалық жұмыс №5: бұлттық ортада веб-жобаны орналастыру",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.0.0"
+  }
+}
