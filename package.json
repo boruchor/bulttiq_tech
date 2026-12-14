@@ -1,8 +1,8 @@
 {
-  "name": "cloud-project",
+  "name": "buluttyqzhoba",
   "version": "1.0.0",
   "private": true,
-  "description": "Практикалық жұмыс №5: бұлттық ортада веб-жобаны орналастыру",
+  "description": "Бұлттық ортада веб жобасын орналастыру бойынша бесінші практикалық жұмыс",
   "scripts": {
     "start": "node server.js"
   },

@@ -2,26 +2,27 @@ const express = require('express');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const STUDENT_VARIANT = process.env.STUDENT_VARIANT || '6';
 
 app.get('/', (req, res) => {
-  res.send('Cloud project is running');
+  res.send('Қонақүй бөлмелерін брондау қызметі жұмыс істеп тұр');
 });
 
 app.get('/info', (req, res) => {
   res.json({
-    status: 'ok',
-    variant: process.env.STUDENT_VARIANT || 'not-set',
+    күйі: 'жұмыс істеп тұр',
+    нұсқа: STUDENT_VARIANT,
   });
 });
 
 app.get('/rooms', (req, res) => {
   res.json([
-    { id: 1, type: 'Single', capacity: 1, pricePerNight: 12000, available: true },
-    { id: 2, type: 'Double', capacity: 2, pricePerNight: 20000, available: true },
-    { id: 3, type: 'Suite', capacity: 4, pricePerNight: 45000, available: false },
+    { нөмірі: 1, түрі: 'Бір кісілік', сыйымдылығы: 1, бірТүнБағасы: 12000, бос: true },
+    { нөмірі: 2, түрі: 'Екі кісілік', сыйымдылығы: 2, бірТүнБағасы: 20000, бос: true },
+    { нөмірі: 3, түрі: 'Жайлы бөлме', сыйымдылығы: 4, бірТүнБағасы: 45000, бос: false },
   ]);
 });
 
 app.listen(PORT, () => {
-  console.log(`Server started on ${PORT}`);
+  console.log(`Сервер ${PORT} портында іске қосылды`);
 });
