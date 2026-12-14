@@ -2,11 +2,12 @@
   "name": "buluttyqzhoba",
   "version": "1.0.0",
   "private": true,
-  "description": "REST API және бұлттық деректер қорымен жұмыс бойынша алтыншы практикалық жұмыс",
+  "description": "Бұлттық қосымшаның қауіпсіздігі, мониторингі және сенімділігі бойынша жетінші практикалық жұмыс",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
+    "dotenv": "^16.4.7",
     "express": "^5.0.0",
     "pg": "^8.16.3"
   }
